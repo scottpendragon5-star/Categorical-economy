@@ -1,0 +1,25 @@
+cabal-version: 3.0
+name:          categorical-economy
+version:       0.1.0.0
+synopsis:      Bayesian Open Games — Spence Signaling Model
+license:       MIT
+build-type:    Simple
+
+library
+  hs-source-dirs:   src
+  exposed-modules:  OpenGame.Dist
+                  , OpenGame.BayesianGame
+                  , Examples.SignalingGame
+  build-depends:    base ^>=4.17 || ^>=4.18 || ^>=4.19 || ^>=4.20
+                  , containers
+  default-language: Haskell2010
+  ghc-options:      -Wall -Wno-unused-top-binds -Wno-unused-imports -Wno-unused-matches
+
+executable signaling-game
+  hs-source-dirs:   app
+  main-is:          Main.hs
+  build-depends:    base
+                  , containers
+                  , categorical-economy
+  default-language: Haskell2010
+  ghc-options:      -Wall -Wno-unused-top-binds -Wno-unused-imports

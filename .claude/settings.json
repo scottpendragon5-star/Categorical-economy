@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if ! command -v ghc &>/dev/null; then apt-get install -y -qq ghc cabal-install; fi",
+            "timeout": 120,
+            "statusMessage": "Installing GHC and Cabal..."
+          }
+        ]
+      }
+    ]
+  }
+}
